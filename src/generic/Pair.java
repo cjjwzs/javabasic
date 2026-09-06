@@ -54,6 +54,10 @@ public class Pair<T> {
 
     public static void main(String[] args) throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
 
+        Pair<Integer> p = new Pair<>(123, 456);
+        Pair<?> p2 = p; // 安全地向上转型
+        System.out.println(p2.getFirst() + ", " + p2.getLast());
+
         Map<String, Integer> map = new TreeMap<>();
         map.put("orange", 1);
         map.put("apple", 2);

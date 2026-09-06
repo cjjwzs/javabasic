@@ -1,5 +1,9 @@
 package generic;
 
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.TreeSet;
 import java.util.concurrent.Callable;
 
@@ -25,7 +29,26 @@ public class Erased<T> {
         // warning: [unchecked] unchecked cast
         T[] array = (T[]) new Object[SIZE];
 
-        Callable<Integer> integerCallable = () -> {return 42 ;};
-        System.out.printf(""+integerCallable.call());
+        Callable<Integer> integerCallable = () -> {
+            return 42;
+        };
+        System.out.printf("" + integerCallable.call());
+    }
+
+    public static void main(String[] args) {
+        //匿名子类，把泛型实参编码到父类签名
+        List<String> list = new ArrayList<String>() {
+        };
+        //list.getClass() 是匿名子类，不是ArrayList.class
+        Type superType = list.getClass().getGenericSuperclass();
+        if (superType instanceof ParameterizedType) {
+            ParameterizedType pt = (ParameterizedType) superType;
+            Type[] actualTypeArguments = pt.getActualTypeArguments();
+            //System.out.println(actualTypeArguments[0]); //class java.lang.String
+            for (Type arg : actualTypeArguments) {
+                System.out.println("actual type argument：" + arg); // class java.lang.String
+            }
+
+        }
     }
 }

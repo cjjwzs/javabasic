@@ -1,8 +1,20 @@
+import java.util.Collections;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Test {
     public static void main(String[] args) {
+        List<String> immutable = Collections.nCopies(3,"x");
+        Collections.fill(immutable,"y");
+        // do‑while
+        int a = 100;
+        do {
+            System.out.println(a);
+        } while (a < 0);
+//输出：100，只执行1次。条件直接false，但循环体跑了一遍。
+
+
 //        System.out.println(new Boolean("FaLse"));//打印false
 //        System.out.println(new Boolean("TrUe"));//打印true
 //        System.out.println(new Boolean("AAAA"));//打印false
