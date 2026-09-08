@@ -45,6 +45,7 @@ public class Counter {
             c2.dec(2);
         }).start();
         //Thread.sleep(4000);
+
         System.out.println("c1: " + c1.get());
         System.out.println("c2: " + c2.get());
 
