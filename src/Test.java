@@ -1,12 +1,18 @@
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Test {
     public static void main(String[] args) {
+
+        Map<String,String> test = new HashMap<>();
+        test.put(null,null);
+
         List<String> immutable = Collections.nCopies(3,"x");
-        Collections.fill(immutable,"y");
+        //Collections.fill(immutable,"y");
         // do‑while
         int a = 100;
         do {

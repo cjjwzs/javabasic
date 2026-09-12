@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 public class TestSortCollect {
 
     public static void main(String[] args) {
-
+        System.out.println("1".hashCode());
         List<Hosting> list = new ArrayList<>();
         list.add(new Hosting(1, "liquidweb.com", 80000));
         list.add(new Hosting(2, "linode.com", 90000));
