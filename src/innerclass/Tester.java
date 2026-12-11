@@ -62,7 +62,7 @@ class OuterExample {
             System.out.println(staticVar);
         }
 
-        //static class C {} 实列内部类里面不能生命静态内部类
+        //static class C {} //实列内部类里面不能生命静态内部类
     }
 
     public void foo() {

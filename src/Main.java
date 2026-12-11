@@ -6,6 +6,33 @@ public class Main {
     }
 
     public static void main(String[] args) {
+        String caseStr = "hello";
+        switch (caseStr) {
+            case "hello":
+                System.out.println("hello");
+                break;
+            default:
+                System.out.println("default");
+        }
+
+        int x = 55;
+        switch(x){
+            default:
+                System.out.println("default111111");
+            case 1:
+                System.out.println("1");
+                break;
+            case 2:
+                System.out.println("2"); // 进入这里
+            case 3:
+                System.out.println("3"); // 没有break，继续跑，不判断x是不是3
+        }
+
+
+        int i = 8;
+        for(int j=1; j<=i; j*=2){
+            System.out.println("i = " + i + ", j = " + j);
+        }
 
         Path base = Paths.get("F:/gradledemo");
         Path target = Paths.get("F:/gradledemo/OnJava8/PathInfo.java");
@@ -14,7 +41,7 @@ public class Main {
         System.out.println(rel); // OnJava8\PathInfo.java
 
         System.out.println("Hello world!");
-        int i=(int)11.2; //合法
+        i=(int)11.2; //合法
         float f=13L; //合法
         float ff =0x0022; //合法
         float f1=11; //编译出错

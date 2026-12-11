@@ -8,6 +8,10 @@ public class Outer {
         static void staticMethd() {
             System.out.println("static methd");
         }
+
+        default void defaultMethd() {
+            System.out.println("default methd");
+        }
     }
 
     // 2. 定义了一个 private 的嵌套接口（仅外部类内部可见）
@@ -48,5 +52,15 @@ class Test implements Outer.PublicNestedInterface {
         test.doSomething();
 //        test.staticMethd();
         Outer.PublicNestedInterface.staticMethd();
+
+        Outer.PublicNestedInterface outerCall = new Outer.PublicNestedInterface() {
+            @Override
+            public void doSomething() {
+                System.out.println("outer call");
+            }
+        };
+
+        outerCall.defaultMethd();
+        //Outer.PublicNestedInterface.defaultMethd();
     }
 }
